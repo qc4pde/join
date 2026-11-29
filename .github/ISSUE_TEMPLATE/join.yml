@@ -1,0 +1,51 @@
+name: Join QC4PDE
+description: Ask to join the QC4PDE consortium.
+title: "Join request: "
+labels: [join-request]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for your interest in QC4PDE. An approver will review your request.
+
+        - Open this request while signed in to your own GitHub account. That is
+          the account we add to the QC4PDE organization.
+        - This request is public. Anyone can read what you enter here.
+  - type: input
+    id: name
+    attributes:
+      label: Name
+    validations:
+      required: true
+  - type: input
+    id: affiliation
+    attributes:
+      label: Affiliation
+      description: Your institution, company or group.
+    validations:
+      required: true
+  - type: checkboxes
+    id: committees
+    attributes:
+      label: Committees
+      description: >-
+        Choose any committees you want to join, or None. See
+        https://qc4pde.github.io/committees/ for what each one does.
+      options:
+        - label: Benchmarks
+        - label: Software
+        - label: Steering
+        - label: None
+  - type: checkboxes
+    id: domains
+    attributes:
+      label: Domain areas
+      description: Choose the application domains you work in, or None.
+      options:
+        - label: CFD
+        - label: None
+  - type: textarea
+    id: note
+    attributes:
+      label: Anything else
+      description: Optional. Your interests, or how you heard about QC4PDE.

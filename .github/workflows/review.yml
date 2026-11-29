@@ -1,0 +1,27 @@
+name: Review join request
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: join-${{ github.event.issue.number }}
+
+jobs:
+  review:
+    if: >-
+      github.event.label.name == 'approved' ||
+      github.event.label.name == 'declined'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Grant or decline
+        run: python3 scripts/review.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          QC4PDE_TOKEN: ${{ secrets.QC4PDE_TOKEN }}
+          Q8020_TOKEN: ${{ secrets.Q8020_TOKEN }}

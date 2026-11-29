@@ -1,0 +1,22 @@
+{
+  "org": "qc4pde",
+  "request_label": "join-request",
+  "approve_label": "approved",
+  "decline_label": "declined",
+  "approvers_team": "approvers",
+  "member_teams": ["members"],
+  "committee_field": "Committees",
+  "committees": {
+    "Benchmarks": "benchmarks",
+    "Software": "software",
+    "Steering": "steering"
+  },
+  "domain_field": "Domain areas",
+  "domains": {
+    "CFD": [{"org": "Q8020-CFD", "team": "qc4pde"}]
+  },
+  "tokens": {
+    "qc4pde": "QC4PDE_TOKEN",
+    "Q8020-CFD": "Q8020_TOKEN"
+  }
+}
